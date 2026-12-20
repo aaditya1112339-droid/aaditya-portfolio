@@ -177,10 +177,10 @@ export default function Scene3D({ stage, stageIndex, stageCount }: Scene3DProps)
     if (!mount) return;
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: false,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(mount.clientWidth, mount.clientHeight);
     renderer.setClearColor(0x000000, 1);
     mount.appendChild(renderer.domElement);

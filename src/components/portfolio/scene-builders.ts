@@ -260,7 +260,7 @@ function charts(cloud: Cloud, accent: boolean) {
  * and the dark gaps (the figure) stay empty. Alpha cuts away the black frame.
  */
 function photoPortrait(cloud: Cloud, photo: HTMLImageElement, accent: boolean) {
-  const W = 260;
+  const W = window.innerWidth < 720 ? 150 : 230;
   const H = Math.round((W * photo.naturalHeight) / Math.max(1, photo.naturalWidth));
   const canvas = document.createElement("canvas");
   canvas.width = W;
@@ -362,7 +362,7 @@ export function buildScene(
       receipt(cloud, accent);
       break;
   }
-  return cloud.build(kind === "portrait" ? 0.017 : 0.016, kind === "portrait");
+  return cloud.build(kind === "portrait" ? (window.innerWidth < 720 ? 0.024 : 0.017) : 0.016, kind === "portrait");
 }
 
 const LABEL_W = 2048;
